@@ -1,0 +1,6 @@
+business_model,remitter_type,beneficiary_type,payment_mode,amount,currency,remitter_name,remitter_country,beneficiary_name,beneficiary_country,account_number,routing_number,iban,swift,pix_key,beneficiary_email,reference
+B2B,Company,Company,ACH,1250.75,USD,Astra Corp,US,Globex LLC,US,000123456789,021000021,,,,,
+B2C,Company,Individual,ACH,75.00,USD,Astra Corp,US,Jane Doe,US,000111222333,111000025,,,,,
+C2B,Individual,Company,WIRE,950.00,USD,Bob Lee,US,Vendor Inc,GB,,,,GB82WEST12345698765432,LOYDGB2LXXX,,,
+C2C,Individual,Individual,ACH,50.00,USD,John Roe,US,Jane Roe,US,123123123123,067014822,,,,,
+B2B,Company,Company,PIX,250.00,BRL,Astra Corp,BR,Tech Partners Ltd,BR,,,,,a1b2c3-d4e5-f6g7,finops@techpartners.example,

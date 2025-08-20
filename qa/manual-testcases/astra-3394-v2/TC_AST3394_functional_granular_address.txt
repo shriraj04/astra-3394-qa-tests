@@ -1,0 +1,63 @@
+Test Case ID: TC_AST3394_1201
+Test Category: Functional
+Title: sender_state, sender_zipcode, sender_country required when pix_key present (per config)
+
+Preconditions:
+- Dependency: pix_key present → sender_state, sender_zipcode, sender_country become mandatory.
+
+Steps:
+1. Load Single Transfer.
+2. Enter a valid pix_key.
+3. Attempt submit without filling sender_state/zipcode/country.
+
+Expected Result:
+- Required errors shown for all three fields; submission blocked.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify fields were disabled before pix_key and enabled after.
+
+---
+
+Test Case ID: TC_AST3394_1202
+Test Category: Functional
+Title: Beneficiary granular address mirrors sender behavior by model
+
+Preconditions:
+- Config: In C2B, beneficiary_country and beneficiary_zipcode required; others optional.
+
+Steps:
+1. Set model to C2B (Remitter=Individual, Beneficiary=Company).
+2. Leave beneficiary_country/zipcode empty; submit.
+
+Expected Result:
+- Required errors for beneficiary_country and beneficiary_zipcode only.
+- Other address fields optional and do not block submission.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm DB payload stores provided optional address fields when present.
+
+---
+
+Test Case ID: TC_AST3394_1203
+Test Category: Validation
+Title: Zip/postal code format per country
+
+Preconditions:
+- sender_country dropdown includes countries with different postal formats (e.g., US, CA, BR).
+
+Steps:
+1. Choose US → enter 5-digit + 4 ZIP; validate both 12345 and 12345-6789 accepted.
+2. Choose CA → enter formats like A1A 1A1; invalid when digits-only.
+3. Choose BR → enter CEP format 00000-000; invalid when letters present.
+
+Expected Result:
+- Country-specific validation enforced with clear messages.
+
+Suitable for Automation: YES
+
+Notes:
+- If server performs validation, ensure client surfaces server errors.

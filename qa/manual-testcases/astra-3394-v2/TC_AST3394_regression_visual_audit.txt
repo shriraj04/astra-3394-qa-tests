@@ -1,0 +1,58 @@
+Test Case ID: TC_AST3394_1001
+Test Category: Regression/Visual/Audit
+Title: Dynamic fields appear with consistent styling and spacing
+
+Preconditions:
+- Access to design guidelines or style tokens.
+
+Steps:
+1. Trigger dynamic dependencies (pix_key) and OTHERS input.
+
+Expected Result:
+- Newly shown fields match existing style (font, spacing, error styles).
+
+Suitable for Automation: PARTIAL (visual regression possible)
+
+Notes:
+- Capture screenshots for baseline.
+
+---
+
+Test Case ID: TC_AST3394_1002
+Test Category: Regression/Visual/Audit
+Title: Dynamic placeholders disappear on blur if not relevant
+
+Preconditions:
+- Fields with contextual placeholders.
+
+Steps:
+1. Focus and blur fields while switching models.
+
+Expected Result:
+- Placeholders update or disappear appropriately; no stale hints remain.
+
+Suitable for Automation: NO - Visual nuance
+
+Notes:
+- Check accessibility announcements.
+
+---
+
+Test Case ID: TC_AST3394_1003
+Test Category: Audit/Traceability
+Title: Audit trail captures who changed what for dynamic fields
+
+Preconditions:
+- Audit logging enabled.
+
+Steps:
+1. Fill dynamic fields revealed by dependencies.
+2. Submit and review audit log.
+
+Expected Result:
+- Audit shows user, timestamp, field names, and old/new values; no PII beyond policy.
+
+Suitable for Automation: PARTIAL (log access)
+
+Notes:
+- Validate correlation IDs between UI action and backend records.

@@ -1,0 +1,10 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Individual",
+  "business_model": "C2C",
+  "amount": 50.00,
+  "currency": "USD",
+  "payment_mode": "ACH",
+  "beneficiary": {"name": "Jane Roe", "country": "US", "account_number": "123123123123", "routing_number": "067014822"},
+  "remitter": {"name": "John Roe", "country": "US"}
+}

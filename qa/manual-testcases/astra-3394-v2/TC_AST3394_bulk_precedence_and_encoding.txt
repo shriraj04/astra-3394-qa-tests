@@ -1,0 +1,98 @@
+Test Case ID: TC_AST3394_1801
+Test Category: Bulk
+Title: CSV business_model takes precedence over derived types (conflict resolution)
+
+Preconditions:
+- Sample CSV row where Remitter/Beneficiary types imply C2C, but business_model column = B2B.
+
+Steps:
+1. Upload CSV.
+2. Review row-level validation and applied rules.
+
+Expected Result:
+- The row is validated as B2B per the CSV value (or per documented precedence); outcome matches spec.
+
+Suitable for Automation: YES
+
+Notes:
+- Capture evidence of which precedence rule was applied.
+
+---
+
+Test Case ID: TC_AST3394_1802
+Test Category: Bulk
+Title: Row-level pix_key dependency enforced only for rows that include pix_key
+
+Preconditions:
+- CSV with mixed rows: some with pix_key, others without.
+
+Steps:
+1. Upload CSV and review row results.
+
+Expected Result:
+- Rows with pix_key require dependent fields; rows without pix_key require bank_code/branch_code; each row validated independently.
+
+Suitable for Automation: YES
+
+Notes:
+- Export error report and confirm per-row rules.
+
+---
+
+Test Case ID: TC_AST3394_1803
+Test Category: Bulk/Robustness
+Title: business_model case and whitespace variations are accepted or normalized
+
+Preconditions:
+- CSV rows with values like "b2b", " B2B ", "c2C".
+
+Steps:
+1. Upload CSV.
+
+Expected Result:
+- Values are case-insensitive and trimmed (or rejected with explicit error). Behavior matches documentation consistently.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify error messaging if strict mode is required.
+
+---
+
+Test Case ID: TC_AST3394_1804
+Test Category: Bulk/Encoding
+Title: UTF-8 with BOM CSV parses correctly
+
+Preconditions:
+- CSV saved as UTF-8 with BOM.
+
+Steps:
+1. Upload CSV.
+
+Expected Result:
+- Header row recognized; no stray BOM characters in first header; parsing succeeds.
+
+Suitable for Automation: YES
+
+Notes:
+- Compare to UTF-8 without BOM.
+
+---
+
+Test Case ID: TC_AST3394_1805
+Test Category: Bulk/Encoding
+Title: Quoted fields with commas/newlines in OTHERS are parsed correctly
+
+Preconditions:
+- CSV with a field value like "Custom, Value" or multi-line text in OTHERS.
+
+Steps:
+1. Upload CSV.
+
+Expected Result:
+- Parser respects quoting; values preserved; row alignment intact.
+
+Suitable for Automation: YES
+
+Notes:
+- Inspect parsed preview and payload to backend if available.

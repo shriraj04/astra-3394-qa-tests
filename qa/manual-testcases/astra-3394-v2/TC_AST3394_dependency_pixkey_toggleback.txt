@@ -1,0 +1,42 @@
+Test Case ID: TC_AST3394_1601
+Test Category: Dependency
+Title: pix_key add → enable dependents; clear → disable and remove requiredness
+
+Preconditions:
+- Dependency configured: pix_key controls dependent fields.
+
+Steps:
+1. Start with pix_key empty; note dependents disabled.
+2. Enter valid pix_key; dependents enable and become required.
+3. Clear pix_key.
+
+Expected Result:
+- After clearing pix_key, dependent fields return to disabled state and are no longer required.
+- Any prior required errors for dependents are cleared.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify no stale validation state remains in summary/errors.
+
+---
+
+Test Case ID: TC_AST3394_1602
+Test Category: Dependency
+Title: pix_key toggle-back does not submit hidden/disabled dependent values
+
+Preconditions:
+- Same as above.
+
+Steps:
+1. Enter pix_key → fill dependent fields with values.
+2. Clear pix_key to disable dependents.
+3. Submit.
+
+Expected Result:
+- Payload does not include values of disabled/hidden dependents.
+
+Suitable for Automation: YES
+
+Notes:
+- Inspect network request body for absence of keys.

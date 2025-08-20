@@ -1,0 +1,166 @@
+Test Case ID: TC_AST3394_101
+Test Category: Negative
+Title: Missing required field for B2B blocks submission with clear error
+
+Preconditions:
+- A field is required for B2B (per aux_fields.business_model mapping).
+
+Steps:
+1. Start Single Transfer with Remitter=Company, Beneficiary=Company (B2B).
+2. Leave a known B2B-required field empty.
+3. Click Submit.
+
+Expected Result:
+- Submission blocked with an error stating the specific field is required due to model rules.
+
+Suitable for Automation: YES
+
+Notes:
+- Error should be near field and summarized at top if available.
+
+---
+
+Test Case ID: TC_AST3394_102
+Test Category: Negative
+Title: C2C optional field does not block submission when empty
+
+Preconditions:
+- A field configured as optional for C2C.
+
+Steps:
+1. Start Single Transfer with Remitter=Individual, Beneficiary=Individual (C2C).
+2. Leave an optional field empty.
+3. Click Submit.
+
+Expected Result:
+- Submission proceeds; no required error shown for that field.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify backend payload doesn’t include the omitted optional field unless defaulted.
+
+---
+
+Test Case ID: TC_AST3394_103
+Test Category: Negative
+Title: Bulk upload with missing business_model column is rejected with helpful message
+
+Preconditions:
+- Prepare CSV without business_model column.
+
+Steps:
+1. Attempt bulk upload of the CSV.
+
+Expected Result:
+- Upload is rejected with an error explaining the business_model column is required and how to add it.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify 4xx response and error code if API-based.
+
+---
+
+Test Case ID: TC_AST3394_104
+Test Category: Negative
+Title: Bulk upload with invalid business_model value per row is flagged
+
+Preconditions:
+- Prepare CSV with an invalid value (e.g., "B3B") in business_model for one row.
+
+Steps:
+1. Upload the CSV.
+2. Review row-level results.
+
+Expected Result:
+- The invalid row is flagged with a specific error listing allowed values (B2B, B2C, C2B, C2C).
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm other valid rows continue processing.
+
+---
+
+Test Case ID: TC_AST3394_105
+Test Category: Negative
+Title: Selecting OTHERS but leaving manual input empty blocks submission if required
+
+Preconditions:
+- A field with OTHERS option configured as required in the current model.
+
+Steps:
+1. Select OTHERS.
+2. Do not fill the manual input.
+3. Click Submit.
+
+Expected Result:
+- Submission blocked; clear error specifically for the OTHERS manual input.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure focus moves to the manual input field on error.
+
+---
+
+Test Case ID: TC_AST3394_106
+Test Category: Negative
+Title: Circular dependency configuration detection (guard rails)
+
+Preconditions:
+- Simulate or inject a config where A depends on B and B depends on A.
+
+Steps:
+1. Load form with circular dependency configuration.
+
+Expected Result:
+- The UI handles it gracefully: either a safe fallback or a descriptive configuration error; no infinite loops or crashes.
+
+Suitable for Automation: NO - Manual verification of logs and UI resilience required
+
+Notes:
+- Check browser console/network logs; verify server log entry if applicable.
+
+---
+
+Test Case ID: TC_AST3394_107
+Test Category: Negative
+Title: pix_key empty leads to bank_code and branch_code required errors
+
+Preconditions:
+- Dependency configured as per spec.
+
+Steps:
+1. Ensure pix_key is empty.
+2. Leave bank_code and branch_code empty.
+3. Submit.
+
+Expected Result:
+- Required errors for bank_code and branch_code shown.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify error copy references dependency rule for clarity.
+
+---
+
+Test Case ID: TC_AST3394_108
+Test Category: Negative
+Title: Backend rejects submission when UI incorrectly marks a field as optional but config requires it
+
+Preconditions:
+- Temporarily mismatch UI and backend config for a known field (simulate via mock or toggles).
+
+Steps:
+1. Submit without the field.
+
+Expected Result:
+- Backend rejects with validation error; UI displays error and aligns markers after server response.
+
+Suitable for Automation: PARTIAL (requires mock)
+
+Notes:
+- Confirms backend is source of truth for enforcement.

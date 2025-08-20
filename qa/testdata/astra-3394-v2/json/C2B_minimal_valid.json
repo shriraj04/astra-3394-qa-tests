@@ -1,0 +1,10 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Company",
+  "business_model": "C2B",
+  "amount": 210.00,
+  "currency": "USD",
+  "payment_mode": "ACH",
+  "beneficiary": {"name": "Vendor Inc", "country": "US", "account_number": "111222333444", "routing_number": "111000025"},
+  "remitter": {"name": "Bob Lee", "country": "US"}
+}

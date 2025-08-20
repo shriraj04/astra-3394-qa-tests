@@ -1,0 +1,62 @@
+Test Case ID: TC_AST3394_1301
+Test Category: Dependency
+Title: Selecting Passport/National ID/CPF reveals id_number and enforces requiredness
+
+Preconditions:
+- ID Type control includes Passport, National ID, CPF; id_number hidden until selection.
+
+Steps:
+1. Open Single Transfer.
+2. Select each ID Type one by one and observe id_number field.
+3. Attempt submit without id_number.
+
+Expected Result:
+- id_number appears upon selection and is required; submission blocked if empty.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify aria-controls linkage for reveal/hide.
+
+---
+
+Test Case ID: TC_AST3394_1302
+Test Category: Validation
+Title: Country-specific ID format validation (e.g., CPF checksum)
+
+Preconditions:
+- Country Brazil with CPF selected; known valid and invalid CPF numbers.
+
+Steps:
+1. Select Brazil + CPF.
+2. Enter a valid CPF; blur/submit.
+3. Enter an invalid CPF (wrong checksum); blur/submit.
+
+Expected Result:
+- Valid CPF accepted; invalid rejected with checksum error.
+
+Suitable for Automation: YES
+
+Notes:
+- Adapt for other countries’ National ID rules if configured.
+
+---
+
+Test Case ID: TC_AST3394_1303
+Test Category: Functional
+Title: Switching ID Type resets incompatible id_number formatting and errors
+
+Preconditions:
+- id_number formats differ across types (e.g., alphanumeric vs numeric-only).
+
+Steps:
+1. Select National ID; enter alphanumeric value; trigger validation.
+2. Switch to Passport.
+
+Expected Result:
+- Incompatible format errors cleared; field masked/placeholder updated for new type.
+
+Suitable for Automation: PARTIAL (mask/placeholder may need visual check)
+
+Notes:
+- Ensure previously entered value is preserved or cleared per design.

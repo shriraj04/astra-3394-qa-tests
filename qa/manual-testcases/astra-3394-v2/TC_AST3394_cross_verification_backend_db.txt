@@ -1,0 +1,82 @@
+Test Case ID: TC_AST3394_601
+Test Category: Cross-Verification
+Title: UI required marker matches backend business_model config (spot check)
+
+Preconditions:
+- Access to aux_fields.business_model JSONB configuration and API.
+
+Steps:
+1. Identify a field required in B2B config.
+2. Load B2B in UI and observe the required marker.
+3. Submit without the field to get backend validation.
+
+Expected Result:
+- UI shows required marker; backend rejects when missing; messages align.
+
+Suitable for Automation: PARTIAL (config read may need internal access)
+
+Notes:
+- Capture screenshots of UI and config snippet.
+
+---
+
+Test Case ID: TC_AST3394_602
+Test Category: Cross-Verification
+Title: Field absent in model is not submitted to backend
+
+Preconditions:
+- A field that is hidden for C2C.
+
+Steps:
+1. Load C2C model.
+2. Inspect network request payload on submit.
+
+Expected Result:
+- Hidden field key is absent in request body; backend doesn’t receive it.
+
+Suitable for Automation: YES
+
+Notes:
+- Check for null/empty vs missing property semantics.
+
+---
+
+Test Case ID: TC_AST3394_603
+Test Category: Cross-Verification
+Title: DB entries recorded in correct tables for participants and transaction
+
+Preconditions:
+- DB access to transactions and tx_participants tables.
+
+Steps:
+1. Create a successful Single Transfer.
+2. Query transactions by reference.
+3. Query tx_participants linked by transaction_id.
+
+Expected Result:
+- Transaction row present; remitter and beneficiary entries present with correct types and business model.
+
+Suitable for Automation: PARTIAL (DB access dep)
+
+Notes:
+- Verify aux field values stored/mapped per schema.
+
+---
+
+Test Case ID: TC_AST3394_604
+Test Category: Cross-Verification
+Title: Bulk row failure reasons reflect model-specific missing fields
+
+Preconditions:
+- CSV with rows missing different model-required fields.
+
+Steps:
+1. Upload CSV and review per-row errors.
+
+Expected Result:
+- Each error message indicates which model rule caused the failure and which fields are missing.
+
+Suitable for Automation: YES
+
+Notes:
+- Export error report if available and check contents.

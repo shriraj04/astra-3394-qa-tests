@@ -1,0 +1,11 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Individual",
+  "business_model": "C2C",
+  "amount": 200.00,
+  "currency": "BRL",
+  "payment_mode": "PIX",
+  "pix_key": "c2c-key-01",
+  "beneficiary": {"name": "Maria Fernanda", "country": "BR", "email": "maria@example.com"},
+  "remitter": {"name": "João Paulo", "country": "BR"}
+}

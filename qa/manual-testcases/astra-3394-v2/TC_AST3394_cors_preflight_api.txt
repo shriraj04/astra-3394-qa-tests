@@ -1,0 +1,38 @@
+Test Case ID: TC_AST3394_701
+Test Category: API/CORS
+Title: OPTIONS preflight succeeds for forms API endpoints
+
+Preconditions:
+- Knowledge of endpoints used for form load, validation, and submission.
+
+Steps:
+1. Send an HTTP OPTIONS request to each endpoint with appropriate headers (Origin, Access-Control-Request-Method, Headers).
+
+Expected Result:
+- Server returns 200/204 with Access-Control-Allow-Origin and allowed methods/headers.
+
+Suitable for Automation: YES
+
+Notes:
+- Validate wildcard vs explicit origins as per policy.
+
+---
+
+Test Case ID: TC_AST3394_702
+Test Category: API/CORS
+Title: POST/PUT requests include correct CORS headers and succeed from allowed origins
+
+Preconditions:
+- Test environment with CORS enabled.
+
+Steps:
+1. Perform POST submit from an allowed origin.
+2. Observe response headers and outcome.
+
+Expected Result:
+- Response includes Access-Control-Allow-Origin for the requesting origin; request succeeds.
+
+Suitable for Automation: YES
+
+Notes:
+- Negative case: blocked from disallowed origin returns CORS error in browser.

@@ -1,0 +1,11 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Individual",
+  "business_model": "C2C",
+  "amount": 850.00,
+  "currency": "EUR",
+  "payment_mode": "WIRE",
+  "beneficiary": {"name": "Elena Rossi", "country": "IT", "iban": "IT60X0542811101000000123456", "swift": "BCITITMMXXX", "email": "elena.rossi@example.com"},
+  "remitter": {"name": "Marco Rossi", "country": "IT"},
+  "purpose": "Family support"
+}

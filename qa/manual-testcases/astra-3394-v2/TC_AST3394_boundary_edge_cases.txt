@@ -1,0 +1,62 @@
+Test Case ID: TC_AST3394_501
+Test Category: Boundary
+Title: OTHERS manual input accepts long text up to limit (e.g., 300+ chars) with graceful handling
+
+Preconditions:
+- OTHERS input present; known max length (if any).
+
+Steps:
+1. Enter a 350-character string into the manual input.
+2. Attempt to submit.
+
+Expected Result:
+- If max length exists, input prevents beyond limit or shows counter/error.
+- If allowed, submission succeeds; downstream handles storage without truncation errors.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify DB column lengths for corresponding custom field storage.
+
+---
+
+Test Case ID: TC_AST3394_502
+Test Category: Boundary
+Title: Unicode and mixed casing in OTHERS and dependent fields
+
+Preconditions:
+- Form supports UTF-8 input.
+
+Steps:
+1. Enter "Åström 測試 тест" into OTHERS and dependent text fields.
+2. Submit.
+
+Expected Result:
+- Values are accepted, preserved, and displayed correctly in review/summary.
+
+Suitable for Automation: YES
+
+Notes:
+- Validate normalization rules if any.
+
+---
+
+Test Case ID: TC_AST3394_503
+Test Category: Boundary
+Title: Date/time edge cases in date fields (if present)
+
+Preconditions:
+- Date fields exist (e.g., beneficiary DOB).
+
+Steps:
+1. Enter Feb 29 on a non-leap year.
+2. Enter 31 for months with 30 days.
+3. Enter timezone boundary values (UTC-12, UTC+14) if applicable.
+
+Expected Result:
+- Invalid dates rejected with clear error; valid leap dates accepted; timezone handling consistent.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure client/server date parsing are consistent.

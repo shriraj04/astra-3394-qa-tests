@@ -1,0 +1,79 @@
+Test Case ID: TC_AST3394_1401
+Test Category: Dependency
+Title: payment_mode = PIX enables pix_key path and dependent field requirements
+
+Preconditions:
+- payment_mode control includes PIX.
+
+Steps:
+1. Select payment_mode = PIX.
+2. Enter pix_key and observe dependent fields become required.
+
+Expected Result:
+- pix_key and its dependent fields become required; bank_code/branch_code not required.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify mutually exclusive requirement logic.
+
+---
+
+Test Case ID: TC_AST3394_1402
+Test Category: Dependency
+Title: payment_mode = WIRE shows SWIFT/IBAN and hides ACH-specific fields
+
+Preconditions:
+- payment_mode includes WIRE.
+
+Steps:
+1. Select WIRE.
+
+Expected Result:
+- SWIFT/IBAN fields visible and required as per config; routing_number hidden.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm hidden fields not submitted.
+
+---
+
+Test Case ID: TC_AST3394_1403
+Test Category: Dependency
+Title: payment_mode = ACH shows routing_number and hides SWIFT/IBAN
+
+Preconditions:
+- payment_mode includes ACH.
+
+Steps:
+1. Select ACH.
+
+Expected Result:
+- routing_number visible/required as per config; SWIFT/IBAN hidden.
+
+Suitable for Automation: YES
+
+Notes:
+- Validate required markers update immediately.
+
+---
+
+Test Case ID: TC_AST3394_1404
+Test Category: Functional
+Title: Payment Mode OTHERS reveals custom input and enforces value when required
+
+Preconditions:
+- payment_mode includes OTHERS option with manual input.
+
+Steps:
+1. Select OTHERS; ensure custom input appears.
+2. Attempt submit without filling custom input if required.
+
+Expected Result:
+- Submission blocked with clear message for custom payment mode input.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify persistence when toggling between modes and back to OTHERS.

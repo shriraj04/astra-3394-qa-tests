@@ -1,0 +1,48 @@
+API Automation Feasible — ASTRA-3394
+
+List of Test Cases suitable for API automation, with brief rationale:
+
+- TC_AST3394_009
+  Rationale: Bulk upload per-row validation driven by API; assert per-row outcomes.
+
+- TC_AST3394_101, _103, _104, _105, _107, _108 (partial: requires mock)
+  Rationale: Server validation and error codes; UI mismatch requires mock.
+
+- TC_AST3394_1102, _1103, _1104
+  Rationale: IBAN/SWIFT/routing validations can be asserted via server responses.
+
+- TC_AST3394_1202, _1203
+  Rationale: Address rules/format enforced by backend.
+
+- TC_AST3394_1302
+  Rationale: Country-specific ID checksums validated server-side.
+
+- TC_AST3394_1401, _1402, _1403, _1404
+  Rationale: Payment mode dependent validation enforced server-side.
+
+- TC_AST3394_1602
+  Rationale: Ensure disabled field values aren’t accepted server-side.
+
+- TC_AST3394_1701, _1702
+  Rationale: Email/phone formats evaluated by API.
+
+- TC_AST3394_1801, _1802, _1803, _1804, _1805
+  Rationale: Bulk precedence, row-level deps, case/whitespace, BOM, and quoting handled in API.
+
+- TC_AST3394_601 (partial)
+  Rationale: Compare API config to behavior; may need internal endpoints.
+
+- TC_AST3394_602
+  Rationale: Assert payload excludes hidden fields.
+
+- TC_AST3394_604
+  Rationale: Row-level failure reasons via API responses.
+
+- TC_AST3394_701, _702
+  Rationale: Directly test OPTIONS/POST headers and CORS behavior via HTTP.
+
+- TC_AST3394_901, _902, _903
+  Rationale: Encoding/locale behavior in server parsing.
+
+- TC_AST3394_1901, _1902, _1903, _1907, _1908, _1909
+  Rationale: Backward-compatible behavior sans business_model (type-derived), ignoring unknown columns, defaults application, and API versioning.

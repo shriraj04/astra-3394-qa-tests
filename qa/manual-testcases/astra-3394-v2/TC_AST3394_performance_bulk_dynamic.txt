@@ -1,0 +1,60 @@
+Test Case ID: TC_AST3394_301
+Test Category: Performance
+Title: Bulk upload with 10k rows across all business models completes within SLA
+
+Preconditions:
+- CSV with ~10,000 rows mixed B2B/B2C/C2B/C2C.
+- Known performance SLA (e.g., process within X minutes) – adjust per environment.
+
+Steps:
+1. Upload CSV via Bulk Transfer.
+2. Measure time from upload start to completion.
+
+Expected Result:
+- Processing completes within SLA; UI remains responsive; progress indicators update.
+
+Suitable for Automation: PARTIAL (timing thresholds vary by env)
+
+Notes:
+- Capture timestamps; collect server metrics if available.
+
+---
+
+Test Case ID: TC_AST3394_302
+Test Category: Performance
+Title: UI responsiveness when pix_key enables multiple dependent fields
+
+Preconditions:
+- Form where pix_key reveals/enforces several fields.
+
+Steps:
+1. Start typing into pix_key quickly.
+2. Observe delay between keystrokes and dependent UI updates.
+
+Expected Result:
+- No noticeable lag or jank; dependent fields enable within acceptable latency (<200ms target).
+
+Suitable for Automation: NO - Requires human perception/jank detection tools
+
+Notes:
+- Use browser performance profiler optionally.
+
+---
+
+Test Case ID: TC_AST3394_303
+Test Category: Performance
+Title: Bulk upload parallel validation doesn’t starve UI thread
+
+Preconditions:
+- Bulk upload processing runs client-side validations pre-submit (if applicable).
+
+Steps:
+1. Trigger bulk upload and interact with other UI elements.
+
+Expected Result:
+- UI remains usable; no frozen interactions; spinners remain animating.
+
+Suitable for Automation: NO - Visual responsiveness check
+
+Notes:
+- Validate Web Worker or async strategy if applicable.

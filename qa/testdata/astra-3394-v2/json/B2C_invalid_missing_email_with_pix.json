@@ -1,0 +1,11 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Individual",
+  "business_model": "B2C",
+  "amount": 130.50,
+  "currency": "BRL",
+  "payment_mode": "PIX",
+  "pix_key": "user-email-key",
+  "beneficiary": {"name": "João Silva", "country": "BR"},
+  "remitter": {"name": "Astra Corp", "country": "BR"}
+}

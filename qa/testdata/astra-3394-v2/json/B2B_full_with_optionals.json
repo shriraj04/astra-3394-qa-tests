@@ -1,0 +1,37 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Company",
+  "business_model": "B2B",
+  "amount": 9999.99,
+  "currency": "EUR",
+  "payment_mode": "WIRE",
+  "beneficiary": {
+    "name": "Initech GmbH",
+    "country": "DE",
+    "iban": "DE89370400440532013000",
+    "swift": "DEUTDEFFXXX",
+    "address": {
+      "line1": "Fabrikstrasse 1",
+      "city": "Frankfurt",
+      "state": "HE",
+      "postal_code": "60311",
+      "country": "DE"
+    },
+    "email": "payables@initech.example"
+  },
+  "remitter": {
+    "name": "Astra Corp",
+    "country": "US",
+    "address": {
+      "line1": "1 Market St",
+      "city": "San Francisco",
+      "state": "CA",
+      "postal_code": "94105",
+      "country": "US"
+    },
+    "email": "ap@astra.example",
+    "phone": "+14155552671"
+  },
+  "purpose": "Consulting services",
+  "reference": "PO-12345"
+}

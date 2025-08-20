@@ -1,0 +1,54 @@
+UI Automation Feasible — ASTRA-3394
+
+List of Test Cases suitable for UI automation, with brief rationale:
+
+- TC_AST3394_001 .. _005, _006, _007, _008, _009, _010, _011, _012
+  Rationale: UI form model derivation, visibility/required markers, dependency toggles, and bulk UI upload flows are observable via DOM and network assertions.
+
+- TC_AST3394_101, _102, _103, _104, _105, _107
+  Rationale: Negative validations and CSV presence checks render errors in UI.
+
+- TC_AST3394_1101, _1102, _1103, _1104, _1105
+  Rationale: Bank/account field visibility and format validations.
+
+- TC_AST3394_1201, _1202, _1203
+  Rationale: Address dependency and postal validation observable in UI/state.
+
+- TC_AST3394_1301, _1302, _1303 (partial for mask/placeholder visuals)
+  Rationale: ID Type→Number reveal, requiredness, and format; partial visuals may need manual checks.
+
+- TC_AST3394_1401, _1402, _1403, _1404
+  Rationale: Payment mode dependent fields and OTHERS.
+
+- TC_AST3394_1501, _1502
+  Rationale: Country OTHERS persistence and charset validation.
+
+- TC_AST3394_1601, _1602
+  Rationale: pix_key toggle-back behavior and payload omission checks via network tab.
+
+- TC_AST3394_1701, _1702
+  Rationale: Email and phone validation.
+
+- TC_AST3394_1801, _1802, _1803, _1804, _1805
+  Rationale: Bulk flows and parsing checks surface in UI (and can be verified with network logs).
+
+- TC_AST3394_401, _402, _404
+  Rationale: Error clarity, contextual labels, documentation linkage when downloadable from UI.
+
+- TC_AST3394_501, _502, _503
+  Rationale: Boundary input and date validations visible in UI.
+
+- TC_AST3394_701, _702
+  Rationale: CORS/API can be smoke-verified from browser context with programmatic OPTIONS/POST.
+
+- TC_AST3394_901, _902, _903
+  Rationale: Encoding/locale effects visible in UI during upload/entry.
+
+- TC_AST3394_1001 (partial)
+  Rationale: Visual consistency can leverage visual diff tools; still may need human review.
+
+- TC_AST3394_1904, _1910, _1912
+  Rationale: Legacy UI without business_model/OTHERS should remain usable; legacy error copy and type-derived visibility are UI-verifiable.
+
+- TC_AST3394_1906
+  Rationale: Legacy dependency path (no pix_key) enforcing bank_code/branch_code visible in UI; can also be asserted via API.

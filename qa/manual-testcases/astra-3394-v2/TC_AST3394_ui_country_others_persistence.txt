@@ -1,0 +1,41 @@
+Test Case ID: TC_AST3394_1501
+Test Category: UI/Functional
+Title: Country OTHERS reveals custom text input and persists value on toggle
+
+Preconditions:
+- Country dropdown includes OTHERS → reveals a custom input.
+
+Steps:
+1. Select Country = OTHERS.
+2. Enter "Atlantis Republic" in the custom field.
+3. Change Country to Brazil; then switch back to OTHERS.
+
+Expected Result:
+- Custom input appears when OTHERS selected; value persists after toggling away and back.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify the custom value is included in payload only when OTHERS is selected.
+
+---
+
+Test Case ID: TC_AST3394_1502
+Test Category: Validation/Security
+Title: Country OTHERS input rejects emojis and scripts; allows letters, spaces, hyphens
+
+Preconditions:
+- Country OTHERS custom input enabled.
+
+Steps:
+1. Enter "Test-Land" → should pass.
+2. Enter "<script>alert(1)</script>" → should be rejected or sanitized.
+3. Enter emoji "🏝️" → should be rejected.
+
+Expected Result:
+- Allowed charset passes; scripts/emojis are blocked with clear error or sanitized safely.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm server and UI agree on allowed charset.

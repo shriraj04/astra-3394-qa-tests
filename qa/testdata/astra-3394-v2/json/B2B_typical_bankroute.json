@@ -1,0 +1,21 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Company",
+  "business_model": "B2B",
+  "amount": 1250.75,
+  "currency": "USD",
+  "payment_mode": "ACH",
+  "beneficiary": {
+    "name": "Globex LLC",
+    "country": "US",
+    "account_number": "000123456789",
+    "routing_number": "021000021"
+  },
+  "remitter": {
+    "name": "Astra Corp",
+    "country": "US",
+    "account_number": "987654321000"
+  },
+  "purpose": "Invoice 2025-08",
+  "reference": "INV-202508-001"
+}

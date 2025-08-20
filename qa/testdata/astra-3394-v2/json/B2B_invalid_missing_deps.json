@@ -1,0 +1,11 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Company",
+  "business_model": "B2B",
+  "amount": 250.00,
+  "currency": "BRL",
+  "payment_mode": "PIX",
+  "pix_key": "abc123",
+  "beneficiary": {"name": "Tech Partners Ltd", "country": "BR"},
+  "remitter": {"name": "Astra Corp", "country": "BR"}
+}

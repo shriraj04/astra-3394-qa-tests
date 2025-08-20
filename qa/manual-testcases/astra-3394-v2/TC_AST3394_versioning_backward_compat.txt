@@ -1,0 +1,39 @@
+Test Case ID: TC_AST3394_801
+Test Category: Versioning/Backward Compatibility
+Title: Old UI works when business_model column not returned by API
+
+Preconditions:
+- Legacy UI build that doesn’t rely on business_model column.
+
+Steps:
+1. Use API variant that omits business_model.
+2. Exercise Single and Bulk flows.
+
+Expected Result:
+- Old UI functions based on derived types; no crashes; graceful fallback without the new column.
+
+Suitable for Automation: NO - Environment setup required
+
+Notes:
+- Confirm deprecation notices if any.
+
+---
+
+Test Case ID: TC_AST3394_802
+Test Category: Versioning/Backward Compatibility
+Title: OTHERS field addition does not break dropdown layout or keyboard navigation
+
+Preconditions:
+- UI with OTHERS dynamic input enabled.
+
+Steps:
+1. Open a dropdown and select OTHERS.
+2. Navigate using keyboard (Tab/Shift+Tab/Arrow keys).
+
+Expected Result:
+- Layout remains consistent; focus order is logical; no overlap or clipping.
+
+Suitable for Automation: PARTIAL (keyboard navigation checks can be automated)
+
+Notes:
+- Confirm screen reader announces the new input.

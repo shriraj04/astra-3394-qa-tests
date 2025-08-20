@@ -1,0 +1,3 @@
+Remitter Type,Remitter Name,Remitter Country,Remitter IBAN,Remitter Swift Code,Remitter Account Number,Beneficiary Type,Beneficiary Name,Beneficiary Country,Beneficiary IBAN,Beneficiary Swift Code,Beneficiary Account Number,Amount,From Currency,To Currency,Reason for Transfer,Payment Reference,Transaction Registration Number
+Company,Astra,IND,,KKBKINBBXXX,3486,Individual,Makarov,ESP,ES9121000418450200051332,CAIXESBB,450200051332,500,USD,ILS,RFT002,sQtXpsPmtiOargEahhuNuFZkL,789654123
+Company,Astra,IND,,KKBKINBBXXX,3486,Individual,Gray,IND,,BOFAUS3NXXX,7462626269262,500,AED,INR,RFT002,sQtXpsPmtiOargEahhuNuFZkL,

@@ -1,0 +1,255 @@
+Test Case ID: TC_AST3394_1901
+Test Category: Regression/Backward Compatibility
+Title: Single Transfer API processes payloads without business_model (derive from types)
+
+Preconditions:
+- Access to legacy-compatible API (v1) that doesn’t require business_model.
+- Remitter/Beneficiary types available in payload.
+
+Steps:
+1. Prepare a JSON payload omitting business_model, with Remitter Type=Company and Beneficiary Type=Company.
+2. POST to the legacy transactions endpoint.
+
+Expected Result:
+- Server accepts request and derives model as B2B based on types.
+- Validation rules applied using legacy mapping; transaction created.
+
+Suitable for Automation: YES
+
+Notes:
+- Inspect response payload/logs to confirm no dependency on business_model field.
+
+---
+
+Test Case ID: TC_AST3394_1902
+Test Category: Regression/Backward Compatibility
+Title: Bulk CSV without business_model column is processed by legacy processor using type-derivation
+
+Preconditions:
+- Legacy bulk processor available.
+- CSV similar to `3486_20250807_112.csv` without business_model column.
+
+Steps:
+1. Upload CSV without business_model.
+2. Review per-row outcomes.
+
+Expected Result:
+- Rows are validated using derived model from Remitter/Beneficiary types.
+- No hard failure due to missing column; clear warning if applicable.
+
+Suitable for Automation: YES
+
+Notes:
+- If both legacy and new processors exist, ensure the correct one is selected via feature flag/env.
+
+---
+
+Test Case ID: TC_AST3394_1903
+Test Category: Regression/Backward Compatibility
+Title: Old processor ignores business_model when present and applies legacy rules
+
+Preconditions:
+- Old processor running that does not support business_model.
+- CSV includes business_model column.
+
+Steps:
+1. Upload a CSV that includes business_model values.
+2. Monitor processing and errors.
+
+Expected Result:
+- Processor ignores the column without crashing.
+- Legacy validations and field requirements are used; results consistent with pre-change behavior.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm logs do not contain unknown-field exceptions.
+
+---
+
+Test Case ID: TC_AST3394_1904
+Test Category: Regression/UI
+Title: Old UI renders static field set without OTHERS input and remains usable
+
+Preconditions:
+- Legacy UI feature flag set to disable OTHERS dynamic input.
+
+Steps:
+1. Open Single Transfer form in legacy mode.
+2. Navigate dropdowns that in new UI would show OTHERS.
+
+Expected Result:
+- No OTHERS option appears; form remains usable with supported enumerations.
+- Submission succeeds using standard options.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure no layout or console errors referencing missing OTHERS component.
+
+---
+
+Test Case ID: TC_AST3394_1905
+Test Category: Regression/UI
+Title: Persisted OTHERS values from newer data display safely in old UI
+
+Preconditions:
+- A record exists with a custom OTHERS value saved by new UI.
+- Open the same record in old UI.
+
+Steps:
+1. Load the record.
+
+Expected Result:
+- Old UI displays the custom value as plain text or read-only label.
+- No crashes; edit flow either hides the field or defaults to nearest enumerated value with warning.
+
+Suitable for Automation: PARTIAL (visual handling may need manual check)
+
+Notes:
+- Verify no XSS; value should be escaped.
+
+---
+
+Test Case ID: TC_AST3394_1906
+Test Category: Regression/Dependency
+Title: Legacy dependency path enforces bank_code/branch_code when pix_key not used
+
+Preconditions:
+- Legacy mode where pix_key path is not supported/enabled.
+
+Steps:
+1. Leave pix_key empty (or field absent).
+2. Attempt to submit without bank_code/branch_code.
+
+Expected Result:
+- Required errors for bank_code and branch_code per legacy rules.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirms backward-compatible dependency behavior.
+
+---
+
+Test Case ID: TC_AST3394_1907
+Test Category: Regression/Defaults
+Title: Sensible defaults applied when new optional fields are absent
+
+Preconditions:
+- Legacy submission omits fields newly introduced by business_model logic (e.g., payment_mode explicit, account_type).
+
+Steps:
+1. Submit a payload without these new fields.
+
+Expected Result:
+- Server applies defaults (e.g., derive payment_mode from route fields; default account_type if needed).
+- No failure solely due to absence of new fields.
+
+Suitable for Automation: YES
+
+Notes:
+- Validate in response and stored data which defaults were applied.
+
+---
+
+Test Case ID: TC_AST3394_1908
+Test Category: Regression/API Versioning
+Title: API v1 responds without business_model when requested via Accept header
+
+Preconditions:
+- API supports content negotiation (e.g., Accept: application/vnd.astra.v1+json).
+
+Steps:
+1. GET a form schema or POST a transaction with v1 Accept header.
+
+Expected Result:
+- Response schema excludes business_model; operations succeed.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify that v2 with business_model still works separately (sanity check outside this case).
+
+---
+
+Test Case ID: TC_AST3394_1909
+Test Category: Regression/Bulk Robustness
+Title: Unknown columns in CSV are ignored by legacy processor
+
+Preconditions:
+- Legacy bulk processor.
+- CSV includes extra columns not recognized by old schema.
+
+Steps:
+1. Upload CSV with extra columns (e.g., internal_flag, custom_note).
+
+Expected Result:
+- Processor ignores unknown columns or returns non-blocking warnings; rows still processed.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure no side effects from unknown columns.
+
+---
+
+Test Case ID: TC_AST3394_1910
+Test Category: Regression/UX Copy
+Title: Legacy error messages don’t reference business_model
+
+Preconditions:
+- Old UI copy deck active.
+
+Steps:
+1. Trigger a required-field error in legacy mode.
+
+Expected Result:
+- Error text uses legacy phrasing (e.g., "This field is required"), without mentioning business_model.
+
+Suitable for Automation: YES
+
+Notes:
+- Screenshot for copy verification.
+
+---
+
+Test Case ID: TC_AST3394_1911
+Test Category: Regression/Audit
+Title: Audit trail remains consistent without business_model context
+
+Preconditions:
+- Audit logging enabled.
+
+Steps:
+1. Perform a successful legacy-mode transaction.
+2. Review audit logs.
+
+Expected Result:
+- Logs include user, timestamp, field changes; no schema errors from missing business_model.
+
+Suitable for Automation: PARTIAL (log access)
+
+Notes:
+- Confirm PII policy still respected.
+
+---
+
+Test Case ID: TC_AST3394_1912
+Test Category: Regression/Functional
+Title: Legacy UI type toggles (Company/Individual) still drive field visibility
+
+Preconditions:
+- Legacy UI build using type-derivation only.
+
+Steps:
+1. Toggle Remitter/Beneficiary between Company/Individual combinations.
+2. Observe field visibility/required markers update.
+
+Expected Result:
+- Visibility/requiredness changes according to legacy mapping across B2B/B2C/C2B/C2C (derived from types), without using business_model.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure payload contains only visible fields; hidden fields omitted.

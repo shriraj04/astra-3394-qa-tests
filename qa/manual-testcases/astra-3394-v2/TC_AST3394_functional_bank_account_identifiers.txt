@@ -1,0 +1,114 @@
+Test Case ID: TC_AST3394_1101
+Test Category: Functional
+Title: account_number and account_type required for B2B, optional for C2C
+
+Preconditions:
+- Aux config defines account_number and account_type required for B2B, optional for C2C.
+
+Steps:
+1. Open Single Transfer; set Remitter=Company, Beneficiary=Company (B2B).
+2. Leave account_number and account_type empty; click Submit.
+3. Switch to Remitter=Individual, Beneficiary=Individual (C2C).
+4. Leave the same fields empty; click Submit.
+
+Expected Result:
+- B2B: both fields show required errors and block submission.
+- C2C: no required errors for these fields; submission allowed (assuming other required fields met).
+
+Suitable for Automation: YES
+
+Notes:
+- Verify required markers and server-side enforcement.
+
+---
+
+Test Case ID: TC_AST3394_1102
+Test Category: Validation
+Title: IBAN validation accepts valid and rejects invalid formats
+
+Preconditions:
+- IBAN field present/visible for the chosen model or payment mode that requires IBAN.
+- Known valid IBAN (e.g., DE89370400440532013000) and invalid samples (bad length/checksum).
+
+Steps:
+1. Enter a valid IBAN and blur/submit.
+2. Enter an invalid IBAN (wrong length) and blur/submit.
+3. Enter an invalid IBAN (wrong checksum) and blur/submit.
+
+Expected Result:
+- Valid IBAN passes client/server validation.
+- Invalid length/checksum IBANs show clear error messages.
+
+Suitable for Automation: YES
+
+Notes:
+- If server performs checksum, ensure client shows server message on submit.
+
+---
+
+Test Case ID: TC_AST3394_1103
+Test Category: Validation
+Title: SWIFT/BIC validation enforces 8 or 11 uppercase alphanumeric characters
+
+Preconditions:
+- SWIFT/BIC field present for the selected flow (e.g., WIRE).
+
+Steps:
+1. Enter 8 uppercase alphanumeric characters (valid) and blur.
+2. Enter 11 uppercase alphanumeric characters (valid) and blur.
+3. Enter lowercase or special characters (invalid) and blur.
+4. Enter 7 or 12 characters (invalid) and blur.
+
+Expected Result:
+- 8 or 11-char uppercase alphanumeric passes.
+- Others fail with a helpful message indicating allowed length/charset.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify normalization (auto-uppercase) if implemented.
+
+---
+
+Test Case ID: TC_AST3394_1104
+Test Category: Validation
+Title: routing_number (ABA) requires 9 digits and checksum
+
+Preconditions:
+- routing_number field present for ACH.
+
+Steps:
+1. Enter a valid 9-digit routing number (with correct checksum) and blur.
+2. Enter 9 digits with incorrect checksum and blur.
+3. Enter non-digit characters.
+
+Expected Result:
+- Valid number accepted; invalid checksum and non-digits rejected with clear error.
+
+Suitable for Automation: YES
+
+Notes:
+- If checksum is server-only, verify error on submit.
+
+---
+
+Test Case ID: TC_AST3394_1105
+Test Category: Functional
+Title: Bank identifier visibility toggles by business model/payment mode
+
+Preconditions:
+- Config specifies which models/modes show IBAN, SWIFT, routing_number, account_type.
+
+Steps:
+1. Toggle models B2B/C2B/C2C and note visible fields.
+2. Toggle payment_mode between ACH and WIRE.
+
+Expected Result:
+- ACH: routing_number + account_number visible; SWIFT/IBAN hidden.
+- WIRE: SWIFT/IBAN visible; routing_number possibly hidden.
+- Visibility matches config for each business model.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm hidden fields are not in the submitted payload.

@@ -1,0 +1,41 @@
+Test Case ID: TC_AST3394_1701
+Test Category: Validation
+Title: beneficiary_email accepts valid formats and rejects invalid ones
+
+Preconditions:
+- beneficiary_email field present when pix_key path is active or as per model.
+
+Steps:
+1. Enter valid addresses: user@example.com, user.name+tag@sub.domain.co.
+2. Enter invalid: user@, user@domain, user@@domain.com, <script>@x.com.
+3. Submit/blur to trigger validations.
+
+Expected Result:
+- Valid emails accepted; invalid formats show clear messages without XSS execution.
+
+Suitable for Automation: YES
+
+Notes:
+- Ensure trimming and lowercase normalization if specified.
+
+---
+
+Test Case ID: TC_AST3394_1702
+Test Category: Validation
+Title: Phone number enforces E.164 or per-country mask
+
+Preconditions:
+- Phone field present with E.164 or country mask logic.
+
+Steps:
+1. E.164: Enter +14155552671 (valid); enter 4155552671 (invalid if E.164 required).
+2. Country mask (e.g., BR): Select Brazil and enter local format; try invalid lengths.
+
+Expected Result:
+- E.164 path: only +[country][number] accepted.
+- Mask path: country-specific format passes; invalid lengths rejected.
+
+Suitable for Automation: YES
+
+Notes:
+- Check normalization and stored canonical format in payload/DB.

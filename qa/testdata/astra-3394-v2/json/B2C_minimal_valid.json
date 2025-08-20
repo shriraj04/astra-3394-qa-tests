@@ -1,0 +1,10 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Individual",
+  "business_model": "B2C",
+  "amount": 75.00,
+  "currency": "USD",
+  "payment_mode": "ACH",
+  "beneficiary": {"name": "Jane Doe", "country": "US", "account_number": "000111222333"},
+  "remitter": {"name": "Astra Corp", "country": "US"}
+}

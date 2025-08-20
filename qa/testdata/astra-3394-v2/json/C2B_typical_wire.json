@@ -1,0 +1,11 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Company",
+  "business_model": "C2B",
+  "amount": 950.00,
+  "currency": "USD",
+  "payment_mode": "WIRE",
+  "beneficiary": {"name": "Vendor Inc", "country": "GB", "iban": "GB82WEST12345698765432", "swift": "LOYDGB2LXXX"},
+  "remitter": {"name": "Bob Lee", "country": "US"},
+  "purpose": "Order #10023"
+}

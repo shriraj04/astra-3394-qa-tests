@@ -1,0 +1,59 @@
+Test Case ID: TC_AST3394_901
+Test Category: Content-Type & Encoding
+Title: Bulk upload with UTF-8 encoded CSV including non-English characters
+
+Preconditions:
+- CSV saved in UTF-8 with diacritics and CJK characters in several fields.
+
+Steps:
+1. Upload CSV.
+2. Review parsed values in UI and backend.
+
+Expected Result:
+- Characters preserved; no mojibake; validations run correctly.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm HTTP Content-Type includes charset.
+
+---
+
+Test Case ID: TC_AST3394_902
+Test Category: Content-Type & Encoding
+Title: Bulk upload with ASCII-only CSV works as baseline
+
+Preconditions:
+- ASCII CSV with valid data.
+
+Steps:
+1. Upload CSV.
+
+Expected Result:
+- Parsing and validation succeed.
+
+Suitable for Automation: YES
+
+Notes:
+- Use as control for comparison.
+
+---
+
+Test Case ID: TC_AST3394_903
+Test Category: Content-Type & Encoding
+Title: Special characters in fields (e.g., country names with accents) are accepted
+
+Preconditions:
+- Single Transfer form with country and free-text fields.
+
+Steps:
+1. Enter values like "Curaçao", "São Tomé and Príncipe".
+2. Submit.
+
+Expected Result:
+- Values accepted and stored/displayed correctly.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify normalization and trimming rules.

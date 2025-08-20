@@ -1,0 +1,19 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Individual",
+  "business_model": "B2C",
+  "amount": 480.00,
+  "currency": "EUR",
+  "payment_mode": "WIRE",
+  "beneficiary": {
+    "name": "Alice Smith",
+    "country": "IE",
+    "iban": "IE29AIBK93115212345678",
+    "swift": "AIBKIE2DXXX",
+    "email": "alice.smith@example.com",
+    "address": {"line1": "10 Main St", "city": "Dublin", "postal_code": "D02", "country": "IE"}
+  },
+  "remitter": {"name": "Astra Corp", "country": "IE"},
+  "purpose": "Prize payout",
+  "reference": "PAYOUT-2025-08"
+}

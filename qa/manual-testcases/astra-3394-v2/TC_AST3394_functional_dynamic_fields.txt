@@ -1,0 +1,274 @@
+Test Case ID: TC_AST3394_001
+Test Category: Functional
+Title: Derive Business Model B2B and show only B2B-configured fields
+
+Preconditions:
+- Remitter type configured as Company; Beneficiary type configured as Company.
+- Aux fields configuration exists with business_model mapping for B2B.
+
+Steps:
+1. Open Single Transfer form.
+2. Select Remitter Type = Company; Beneficiary Type = Company.
+3. Observe detected Business Model badge/value (should display B2B).
+4. Observe visible fields section.
+
+Expected Result:
+- Business Model is detected as B2B.
+- Only fields configured for B2B are visible and interactable; fields not in B2B are hidden.
+
+Suitable for Automation: YES
+
+Notes:
+- Cross-check against aux_fields.business_model JSONB for a sample of fields to confirm visibility mapping.
+
+---
+
+Test Case ID: TC_AST3394_002
+Test Category: Functional
+Title: Derive Business Model B2C and show only B2C-configured fields
+
+Preconditions:
+- Remitter type = Company; Beneficiary type = Individual.
+- Aux fields configuration exists with business_model mapping for B2C.
+
+Steps:
+1. Open Single Transfer form.
+2. Select Remitter Type = Company; Beneficiary Type = Individual.
+3. Observe detected Business Model badge/value.
+
+Expected Result:
+- Business Model is detected as B2C.
+- Only B2C-configured fields are visible; others hidden.
+
+Suitable for Automation: YES
+
+Notes:
+- Validate at least one field known to be B2C-only is visible.
+
+---
+
+Test Case ID: TC_AST3394_003
+Test Category: Functional
+Title: Derive Business Model C2B and show only C2B-configured fields
+
+Preconditions:
+- Remitter type = Individual; Beneficiary type = Company.
+
+Steps:
+1. Open Single Transfer form.
+2. Select Remitter Type = Individual; Beneficiary Type = Company.
+
+Expected Result:
+- Business Model is detected as C2B.
+- Only C2B fields are visible.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify hidden fields do not appear in the DOM to avoid accidental submission.
+
+---
+
+Test Case ID: TC_AST3394_004
+Test Category: Functional
+Title: Derive Business Model C2C and show only C2C-configured fields
+
+Preconditions:
+- Remitter type = Individual; Beneficiary type = Individual.
+
+Steps:
+1. Open Single Transfer form.
+2. Select Remitter Type = Individual; Beneficiary Type = Individual.
+
+Expected Result:
+- Business Model is detected as C2C.
+- Only C2C fields are visible.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm no mandatory markers appear for fields not in C2C.
+
+---
+
+Test Case ID: TC_AST3394_005
+Test Category: Functional
+Title: Mandatory markers align with business_model requirement per model
+
+Preconditions:
+- At least one aux field configured as required in B2B and optional in C2B.
+
+Steps:
+1. Switch between B2B and C2B models using remitter/beneficiary types.
+2. Observe the same field’s label and required indicator in each model.
+
+Expected Result:
+- In B2B, the field shows required marker and blocks submission if empty.
+- In C2B, the field is optional and allows submission without value.
+
+Suitable for Automation: YES
+
+Notes:
+- Submission can be simulated; verify validation messages.
+
+---
+
+Test Case ID: TC_AST3394_006
+Test Category: Dependency
+Title: pix_key present makes dependent fields mandatory and enabled
+
+Preconditions:
+- Dependency configured: if pix_key present → beneficiary_email, sender_address, sender_city, etc. become mandatory.
+
+Steps:
+1. Open Single Transfer form (any model).
+2. Focus on pix_key and enter a valid value.
+3. Observe dependent fields’ state and required markers.
+
+Expected Result:
+- Dependent fields become enabled and marked required immediately after pix_key is filled.
+- Submission without those fields now yields specific required errors.
+
+Suitable for Automation: YES
+
+Notes:
+- Inspect form state to ensure previously disabled inputs become enabled.
+
+---
+
+Test Case ID: TC_AST3394_007
+Test Category: Dependency
+Title: pix_key absent makes bank_code and branch_code mandatory
+
+Preconditions:
+- Dependency configured: if pix_key NOT present → bank_code and branch_code are mandatory.
+
+Steps:
+1. Open Single Transfer form.
+2. Leave pix_key empty.
+3. Attempt to submit without bank_code and branch_code.
+
+Expected Result:
+- Validation errors for bank_code and branch_code are shown.
+- Adding pix_key should remove mandatory requirement from bank_code/branch_code (if configured mutually exclusive).
+
+Suitable for Automation: YES
+
+Notes:
+- Verify mutual exclusivity logic if defined in configuration.
+
+---
+
+Test Case ID: TC_AST3394_008
+Test Category: UI
+Title: Re-render radio group when a dependent text field changes, without data loss
+
+Preconditions:
+- A radio control is affected by a dependent text field change (per form behavior notes).
+
+Steps:
+1. Select a radio option.
+2. Change the linked text field value that triggers re-render.
+3. Observe the radio group.
+
+Expected Result:
+- Radio group re-renders smoothly.
+- Previously selected radio option remains selected, and other unrelated form data is preserved.
+
+Suitable for Automation: YES
+
+Notes:
+- Check for any flicker or loss of focus on nearby inputs.
+
+---
+
+Test Case ID: TC_AST3394_009
+Test Category: Functional
+Title: Bulk upload respects business_model column per row
+
+Preconditions:
+- Sample CSV includes business_model column populated with mixed values (B2B, B2C, C2B, C2C).
+
+Steps:
+1. Upload the CSV via Bulk Transfer.
+2. Review per-row validation results.
+
+Expected Result:
+- Each row is validated according to its business_model value.
+- Rows pass/fail independently based on model-specific rules.
+
+Suitable for Automation: YES
+
+Notes:
+- If a row’s model conflicts with derived types, confirm precedence as per spec (explicit column should drive behavior).
+
+---
+
+Test Case ID: TC_AST3394_010
+Test Category: Functional
+Title: Switching model toggles field visibility and requiredness dynamically
+
+Preconditions:
+- Form supports changing remitter/beneficiary types mid-entry.
+
+Steps:
+1. Start in B2B and fill some fields.
+2. Switch to C2C.
+3. Observe field visibility/requiredness update.
+
+Expected Result:
+- Fields not applicable to the new model hide or lose required status without losing user-entered values that remain applicable.
+- No console errors or data loss for still-applicable fields.
+
+Suitable for Automation: PARTIAL (UI checks automated; data retention may need manual spot-check)
+
+Notes:
+- Verify hidden field values are not submitted after switch.
+
+---
+
+Test Case ID: TC_AST3394_011
+Test Category: Functional
+Title: Selecting OTHERS reveals a manual input field and requires value on submit if configured required
+
+Preconditions:
+- A dropdown/checkbox/radio with OTHERS option is available (e.g., ID Type).
+
+Steps:
+1. Open Single Transfer form and navigate to the field with OTHERS.
+2. Select OTHERS.
+3. Observe that a manual input appears.
+4. Attempt to submit without filling the manual input if field is required.
+
+Expected Result:
+- Manual input becomes visible immediately after selecting OTHERS.
+- If the field is required, submission is blocked with a clear message referencing the custom input.
+
+Suitable for Automation: YES
+
+Notes:
+- Confirm accessibility attributes update (aria-expanded/aria-controls) if present.
+
+---
+
+Test Case ID: TC_AST3394_012
+Test Category: Dependency
+Title: Dependent fields remain disabled until parent field is filled
+
+Preconditions:
+- Dependency configured so certain fields depend on a parent (e.g., pix_key or payment_mode).
+
+Steps:
+1. Load Single Transfer form and locate dependent fields.
+2. Before filling parent, try to interact with dependent fields.
+3. Fill the parent field.
+4. Re-try interacting with dependent fields.
+
+Expected Result:
+- Dependent fields are disabled when parent is empty.
+- Dependent fields become enabled only after the parent is filled.
+
+Suitable for Automation: YES
+
+Notes:
+- Check for any enabling/disabling ARIA/state change in DOM.

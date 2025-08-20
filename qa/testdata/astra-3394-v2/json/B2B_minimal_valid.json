@@ -1,0 +1,18 @@
+{
+  "remitter_type": "Company",
+  "beneficiary_type": "Company",
+  "business_model": "B2B",
+  "amount": 100.00,
+  "currency": "USD",
+  "payment_mode": "WIRE",
+  "beneficiary": {
+    "name": "Acme Ltd",
+    "country": "US",
+    "swift": "BOFAUS3NXXX",
+    "iban": "GB29NWBK60161331926819"
+  },
+  "remitter": {
+    "name": "Astra Corp",
+    "country": "US"
+  }
+}

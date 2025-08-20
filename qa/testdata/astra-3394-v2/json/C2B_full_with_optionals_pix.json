@@ -1,0 +1,12 @@
+{
+  "remitter_type": "Individual",
+  "beneficiary_type": "Company",
+  "business_model": "C2B",
+  "amount": 650.00,
+  "currency": "BRL",
+  "payment_mode": "PIX",
+  "pix_key": "vendor-pix-key",
+  "beneficiary": {"name": "Vendor do Brasil Ltda", "country": "BR", "email": "billing@vendor.example", "address": {"city": "São Paulo", "state": "SP"}},
+  "remitter": {"name": "Carlos Souza", "country": "BR", "address": {"city": "Campinas"}},
+  "reference": "INV-650-PAY"
+}

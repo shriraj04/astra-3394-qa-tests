@@ -1,0 +1,36 @@
+Manual Only — ASTRA-3394
+
+List of Test Cases that require manual verification, with justification:
+
+- TC_AST3394_204
+  Justification: Requires reviewing server logs for PII exposure; not accessible via standard automation.
+
+- TC_AST3394_301 (partial timing)
+  Justification: Environment-dependent SLA timing best validated with human oversight; automation can gather metrics but pass/fail needs context.
+
+- TC_AST3394_302
+  Justification: UI responsiveness/jank perception requires human evaluation or specialized tooling; treating as manual.
+
+- TC_AST3394_303
+  Justification: Visual responsiveness and interaction smoothness across bulk validation.
+
+- TC_AST3394_601 (partial)
+  Justification: Reading internal config (aux_fields.business_model JSONB) may require privileged access.
+
+- TC_AST3394_603 (partial)
+  Justification: DB verification of transactions/participants usually requires secure/manual access; can be scripted if access exists.
+
+- TC_AST3394_802 (partial)
+  Justification: Keyboard navigation and screen reader announcements need manual assistive-tech checks.
+
+- TC_AST3394_1001 (partial)
+  Justification: Visual consistency still benefits from human review even with visual diff tooling.
+
+- TC_AST3394_1002
+  Justification: Subtle placeholder/blur visual behavior.
+
+- TC_AST3394_1905 (partial)
+  Justification: Displaying previously saved OTHERS values may need visual/UX review in old UI.
+
+- TC_AST3394_1911 (partial)
+  Justification: Audit log verification generally requires privileged/manual access.

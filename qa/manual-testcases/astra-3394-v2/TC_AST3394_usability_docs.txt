@@ -1,0 +1,79 @@
+Test Case ID: TC_AST3394_401
+Test Category: Usability
+Title: Error messages explain why a field is required (model-based)
+
+Preconditions:
+- Field required in current model.
+
+Steps:
+1. Leave the required field empty.
+2. Click Submit.
+
+Expected Result:
+- Error copy references business model rule, e.g., "This field is required for B2B transfers."
+
+Suitable for Automation: YES
+
+Notes:
+- Check tooltip or helper text if present.
+
+---
+
+Test Case ID: TC_AST3394_402
+Test Category: Usability
+Title: Field labels adapt to context (Company vs Individual)
+
+Preconditions:
+- Field label varies by entity type (e.g., Company Name vs Full Name).
+
+Steps:
+1. Switch between Company and Individual for Remitter and Beneficiary.
+
+Expected Result:
+- Labels update to the correct contextual text without layout shift.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify accessibility name updates for screen readers.
+
+---
+
+Test Case ID: TC_AST3394_403
+Test Category: Usability
+Title: Tooltip/help for OTHERS input explains what to enter
+
+Preconditions:
+- OTHERS manual input appears for a field.
+
+Steps:
+1. Select OTHERS and hover/focus the manual input.
+
+Expected Result:
+- Tooltip/help appears with guidance (e.g., "Type your custom ID type").
+
+Suitable for Automation: PARTIAL (hover/focus tooltips may be flaky)
+
+Notes:
+- Validate mobile/touch alternative (tap info icon).
+
+---
+
+Test Case ID: TC_AST3394_404
+Test Category: Documentation
+Title: Business Model column explained in sample CSV and docs
+
+Preconditions:
+- Access to sample CSV and documentation/help link.
+
+Steps:
+1. Download the sample CSV.
+2. Open and read header descriptions or accompanying docs.
+
+Expected Result:
+- business_model column is present with explanation and allowed values.
+
+Suitable for Automation: YES
+
+Notes:
+- Check version/date of the template to ensure latest.

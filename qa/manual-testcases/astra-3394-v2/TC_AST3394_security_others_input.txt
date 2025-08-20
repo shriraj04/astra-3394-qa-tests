@@ -1,0 +1,104 @@
+Test Case ID: TC_AST3394_201
+Test Category: Security
+Title: OTHERS input rejects HTML/script injection
+
+Preconditions:
+- Field with OTHERS manual input available.
+
+Steps:
+1. Select OTHERS to reveal manual input.
+2. Enter <script>alert('xss')</script>.
+3. Submit or move focus to trigger validation/display.
+
+Expected Result:
+- Input is sanitized/escaped; no script executed; UI shows safe text or validation error.
+
+Suitable for Automation: YES
+
+Notes:
+- Inspect DOM for encoded characters; check console for absence of alert or errors.
+
+---
+
+Test Case ID: TC_AST3394_202
+Test Category: Security
+Title: OTHERS input rejects SQL injection patterns
+
+Preconditions:
+- Field with OTHERS manual input available.
+
+Steps:
+1. Enter payload: ' OR 1=1; DROP TABLE users; --
+2. Submit.
+
+Expected Result:
+- No backend error; input treated as plain text.
+- Server logs do not reveal stack traces or SQL errors.
+
+Suitable for Automation: YES
+
+Notes:
+- Check server response codes; verify input stored/escaped as text if persisted.
+
+---
+
+Test Case ID: TC_AST3394_203
+Test Category: Security
+Title: Dynamic dependent fields resist reflected XSS
+
+Preconditions:
+- Dependent field shown due to pix_key present.
+
+Steps:
+1. In a dependent text field (e.g., sender_city), enter: "><img src=x onerror=alert(1)>.
+2. Trigger preview/summary or validation where field value is echoed.
+
+Expected Result:
+- Value is escaped; no JavaScript executes; summary displays safe text.
+
+Suitable for Automation: YES
+
+Notes:
+- Check any preview panels, toasts, or inline summaries.
+
+---
+
+Test Case ID: TC_AST3394_204
+Test Category: Security
+Title: Logs and errors do not expose PII from aux fields
+
+Preconditions:
+- Enable client and server logs.
+
+Steps:
+1. Submit forms with realistic PII in aux fields.
+2. Induce validation errors.
+3. Inspect logs.
+
+Expected Result:
+- Logs contain field names and generic messages only; no raw PII values.
+
+Suitable for Automation: NO - Manual log review required
+
+Notes:
+- Check masking strategies for emails, phone numbers.
+
+---
+
+Test Case ID: TC_AST3394_205
+Test Category: Security
+Title: Manipulated CSV cannot inject hidden fields or override server-only values
+
+Preconditions:
+- Prepare CSV adding extra columns not in sample (e.g., internal_flag, is_admin).
+
+Steps:
+1. Upload manipulated CSV.
+
+Expected Result:
+- Extra columns are ignored or rejected with explicit error; no server-side side effects.
+
+Suitable for Automation: YES
+
+Notes:
+- Verify API denies unknown columns and logs the attempt.
