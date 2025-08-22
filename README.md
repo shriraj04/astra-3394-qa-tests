@@ -12,6 +12,7 @@ Enhances Aux Field behavior for Single and Bulk Transfers with:
 ## Folder layout
 - `qa/manual-testcases/astra-3394-v2/` — Plain-text test cases grouped by topic
   - Includes regression fallbacks: `TC_AST3394_regression_backward_compat_fallbacks.txt`
+  - Includes backend DB integrity & persistence: `TC_AST3394_backend_database_integrity.txt`
 - `qa/manual-testcases/astra-3394-v2/automation-groups/` — Indexes grouping tests by UI/API/Manual feasibility
 - `qa/testdata/astra-3394-v2/json/` — Ready JSON request bodies for POST /transactions (all models; valid/invalid)
 - `qa/testdata/astra-3394-v2/csv/` — Ready CSVs for Bulk Transfer (minimal/typical/full/invalid)
@@ -42,6 +43,7 @@ Enhances Aux Field behavior for Single and Bulk Transfers with:
 - Network: request payloads omit hidden fields; error responses on validation
 - DB: rows in `transactions` and `tx_participants` (if you have access)
 - Logs: no PII leakage; meaningful validation messages
+ - Persistence specifics: normalization applied, absence of hidden field keys, idempotency (single row), audit deltas, index usage (EXPLAIN), encryption of sensitive fields, migration fallback behavior (see backend DB integrity suite).
 
 ## Automation tags
 Each case ends with “Suitable for Automation: YES/NO/PARTIAL” to help triage into automation.

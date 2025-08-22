@@ -34,3 +34,21 @@ List of Test Cases that require manual verification, with justification:
 
 - TC_AST3394_1911 (partial)
   Justification: Audit log verification generally requires privileged/manual access.
+
+- TC_AST3394_605 (partial)
+  Justification: Requires DB schema awareness and config list for required vs optional.
+
+- TC_AST3394_606 (partial)
+  Justification: Verifying absence (no null placeholders) often manual DB inspection.
+
+- TC_AST3394_612 (partial)
+  Justification: Audit log delta comparison.
+
+- TC_AST3394_613 (partial)
+  Justification: EXPLAIN plan index verification manual unless tooling integrated.
+
+- TC_AST3394_614
+  Justification: Encryption/hashed value inspection must not be fully automated in shared pipelines.
+
+- TC_AST3394_615 (partial)
+  Justification: Requires seeded legacy rows and interpretation.

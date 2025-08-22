@@ -1,0 +1,243 @@
+Test Case ID: TC_AST3394_605
+Test Category: Backend/Database
+Title: Persisted aux fields for B2B contain all required non-null columns
+
+Preconditions:
+- Access to DB (`transactions`, `tx_participants`, aux field storage mechanism) with ability to query by reference.
+- Known set of required fields for B2B from config.
+
+Steps:
+1. Create a B2B Single Transfer with all required aux fields populated.
+2. Capture transaction reference from API response.
+3. Query `transactions` for the reference.
+4. Query `tx_participants` (remitter & beneficiary rows) linked by `transaction_id`.
+5. Inspect aux field columns / JSON payload.
+
+Expected Result:
+- All required B2B fields are present and non-null (or non-empty for strings) in stored structure.
+- Optional fields not sent are absent (not null placeholders).
+
+Suitable for Automation: PARTIAL (DB connectivity required)
+
+Notes:
+- Validate types (e.g., numeric vs string) match schema.
+
+---
+
+Test Case ID: TC_AST3394_606
+Test Category: Backend/Database
+Title: Hidden model-excluded fields are not persisted in transaction record
+
+Preconditions:
+- Field X configured only for B2B; test with C2C.
+
+Steps:
+1. Submit a C2C transfer (ensure UI/API did not send Field X).
+2. Query stored aux field data.
+
+Expected Result:
+- Field X key is absent entirely (no null stub) from persisted data.
+
+Suitable for Automation: PARTIAL (needs DB or schema fetch)
+
+Notes:
+- Complements TC_AST3394_602 (request payload omission) by asserting DB cleanliness.
+
+---
+
+Test Case ID: TC_AST3394_607
+Test Category: Backend/Normalization
+Title: Whitespace and case normalization applied before persistence
+
+Preconditions:
+- A text aux field that should be uppercased / trimmed by backend rules.
+
+Steps:
+1. Submit payload with leading/trailing spaces and mixed case in that field.
+2. Retrieve stored value (DB or GET transaction endpoint if it returns canonical value).
+
+Expected Result:
+- Stored value is trimmed and transformed per normalization spec (e.g., uppercase, single-spaced).
+
+Suitable for Automation: YES (API response can reflect normalized value)
+
+Notes:
+- If GET endpoint returns canonical data, DB access not strictly required.
+
+---
+
+Test Case ID: TC_AST3394_608
+Test Category: Backend/Bulk Atomicity
+Title: Failed bulk rows do not partially persist aux field fragments
+
+Preconditions:
+- Bulk CSV with mix of valid and invalid rows (invalid due to missing required fields).
+
+Steps:
+1. Upload bulk file.
+2. Record which rows fail vs succeed.
+3. Query DB for references of failed rows (if references generated) or attempt lookup.
+
+Expected Result:
+- No transaction or participant rows exist for failed entries; successful rows fully persisted.
+- No orphan participant rows without a transaction.
+
+Suitable for Automation: YES (API + optional DB to confirm absence)
+
+Notes:
+- If DB access unavailable, rely on absence of references in API result.
+
+---
+
+Test Case ID: TC_AST3394_609
+Test Category: Backend/Idempotency
+Title: Duplicate client reference does not create second transaction
+
+Preconditions:
+- Ability to set a client-side unique reference in payload.
+
+Steps:
+1. Submit a valid transaction with reference R.
+2. Re-submit identical payload (or slight variation) with same reference R.
+3. Query DB or GET transaction by R.
+
+Expected Result:
+- Only one row exists; second submission returns idempotent response (HTTP 200/409 per design) referencing original.
+
+Suitable for Automation: YES
+
+Notes:
+- Capture response codes and any idempotency key headers.
+
+---
+
+Test Case ID: TC_AST3394_610
+Test Category: Backend/Precedence
+Title: CSV business_model overrides derived model in stored record
+
+Preconditions:
+- Row where derived model (from types) differs intentionally from CSV business_model value.
+- System rules define precedence for CSV value.
+
+Steps:
+1. Craft bulk row with Remitter/Beneficiary types that derive to B2B but CSV column sets C2B.
+2. Process bulk upload.
+3. Query stored transaction.
+
+Expected Result:
+- Stored business_model reflects the CSV-provided value (C2B) per precedence rule.
+- Validation executed using overridden model (confirm required fields align).
+
+Suitable for Automation: YES
+
+Notes:
+- Complements existing bulk precedence validation (TC_AST3394_1801+).
+
+---
+
+Test Case ID: TC_AST3394_611
+Test Category: Backend/Backward Compatibility
+Title: Derived model persisted when business_model omitted (legacy path)
+
+Preconditions:
+- Legacy mode / API version where business_model not supplied.
+
+Steps:
+1. Submit payload without business_model (types map to B2C for example).
+2. Query stored transaction.
+
+Expected Result:
+- business_model column/field stored as B2C (derived) not null.
+
+Suitable for Automation: YES
+
+Notes:
+- Related to regression case 1901; here focusing on stored value.
+
+---
+
+Test Case ID: TC_AST3394_612
+Test Category: Backend/Audit
+Title: Audit log entry matches DB field deltas including business_model
+
+Preconditions:
+- Audit logging enabled (table or log stream accessible).
+
+Steps:
+1. Perform a transaction create and subsequent update (if updates supported) changing an aux field.
+2. Retrieve audit log entries.
+3. Compare before/after field values with DB state.
+
+Expected Result:
+- Audit record lists changed fields and new values; business_model change (if any) captured.
+- No sensitive raw data beyond policy (masked where required).
+
+Suitable for Automation: PARTIAL (log access needed)
+
+Notes:
+- Ensure timestamps and user context recorded.
+
+---
+
+Test Case ID: TC_AST3394_613
+Test Category: Backend/Performance
+Title: Index usage for queries filtering by business_model
+
+Preconditions:
+- Ability to run EXPLAIN on a representative query (e.g., filtering recent transactions by business_model).
+
+Steps:
+1. Run EXPLAIN SELECT ... WHERE business_model='B2B' LIMIT 50.
+2. Capture plan.
+
+Expected Result:
+- Query plan uses appropriate index (Index Scan) not sequential scan on large dataset.
+
+Suitable for Automation: PARTIAL (DB EXPLAIN access)
+
+Notes:
+- Provide index name in evidence.
+
+---
+
+Test Case ID: TC_AST3394_614
+Test Category: Backend/Security
+Title: Sensitive aux fields stored encrypted or hashed per policy
+
+Preconditions:
+- Policy specifying encryption/hashing for designated fields (e.g., tax_id).
+
+Steps:
+1. Submit payload with sample sensitive values.
+2. Query raw DB storage (not decrypted API response).
+
+Expected Result:
+- Stored value is encrypted/hashed (not plaintext) following policy.
+
+Suitable for Automation: MANUAL (privileged DB view)
+
+Notes:
+- Verify key rotation / version metadata present if applicable.
+
+---
+
+Test Case ID: TC_AST3394_615
+Test Category: Backend/Migration
+Title: Historical rows without business_model default gracefully in queries
+
+Preconditions:
+- Some pre-migration rows lacking business_model (NULL) retained.
+- Migration or view layer expected to backfill on read.
+
+Steps:
+1. Query legacy row.
+2. Observe API GET response or view mapping.
+
+Expected Result:
+- API surfaces derived or defaulted business_model while underlying NULL may remain (if design).
+- No errors in serializers or downstream processing.
+
+Suitable for Automation: PARTIAL (needs seeded legacy data)
+
+Notes:
+- Confirms backward compatibility for historical data.

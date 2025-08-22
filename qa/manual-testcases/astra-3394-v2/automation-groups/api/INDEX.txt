@@ -46,3 +46,11 @@ List of Test Cases suitable for API automation, with brief rationale:
 
 - TC_AST3394_1901, _1902, _1903, _1907, _1908, _1909
   Rationale: Backward-compatible behavior sans business_model (type-derived), ignoring unknown columns, defaults application, and API versioning.
+
+- TC_AST3394_607, _608, _609, _610, _611
+  Rationale: Normalization, bulk atomicity, idempotency, CSV precedence override persistence, and derived model storage can be asserted via API responses (and DB when available).
+
+- TC_AST3394_610 (duplicate listing avoided above) _note_: included with 607..611 group.
+
+- TC_AST3394_605, _606, _612, _613, _614, _615 (partial)
+  Rationale: DB integrity, omission of hidden fields, audit, index usage, encryption, and migration fallback (require DB/log access; partial automation possible with privileged environment).

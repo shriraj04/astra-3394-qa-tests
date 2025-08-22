@@ -7,6 +7,7 @@ A living checklist for follow-ups and nice-to-haves beyond the current manual su
 - Define concrete SLA targets for performance cases (10k rows time budget).
 - Finalize the exact dependency matrix (pix_key vs bank/branch) for all models.
 - Confirm backend precedence when CSV `business_model` conflicts with derived types.
+ - Document index strategy for queries by `business_model` (linked to TC_AST3394_613). (New)
 
 ## Medium priority
 - Add minimal automation harness to validate (lightweight CI-friendly):
@@ -17,6 +18,7 @@ A living checklist for follow-ups and nice-to-haves beyond the current manual su
 - Create an example DB query cheat-sheet for `transactions` and `tx_participants`.
 - Provide a Postman collection and a simple script runner for API regression (export results as JSON). (Note: previous attempt removed; re-add when ready.)
  - Map new regression/back-compat cases (`TC_AST3394_19xx`) into CI selection logic based on environment flags (legacy vs new).
+ - Add cheat-sheet section for backend integrity tests (TC_AST3394_605..615). (New)
 
 ## Low priority
 - Visual regression baselines for dynamic field appearance.
