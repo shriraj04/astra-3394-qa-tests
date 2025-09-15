@@ -57,5 +57,23 @@ Each case ends with “Suitable for Automation: YES/NO/PARTIAL” to help triage
 - Use the CSV files under `qa/testdata/astra-3394-v2/csv/` to post to `POST /bulk/transfers`.
 - Expect 2xx for valid permutations and 4xx (400/422) for invalid cases.
 
+## 🚀 QA Automation Resources
+
+We've added comprehensive documentation for modern QA automation tools and low-code testing frameworks:
+
+### 📚 [Documentation Directory](./docs/)
+- **[Awesome QA Automation Repositories](./docs/awesome-qa-automation-repos.md)** - Curated list of 15+ top GitHub repositories for QA automation (300,000+ combined stars)
+- **[Low-Code Testing Integration Guide](./docs/low-code-testing-integration-guide.md)** - Practical integration examples and strategies
+- **[Quick Start Guide](./docs/quick-start-guide.md)** - Get started with popular frameworks in under 10 minutes
+
+### 🎯 Featured Tools
+- **Cypress** (⭐ 48,875) - Fast, easy web testing
+- **Playwright** (⭐ 77,067) - Cross-browser automation
+- **Robot Framework** (⭐ 11,060) - Keyword-driven testing
+- **WebDriverIO** (⭐ 9,611) - Next-gen browser automation
+- **SeleniumBase** (⭐ 11,628) - Python web automation
+
+Perfect for teams looking to implement low-code testing solutions alongside manual QA processes.
+
 ## Where is the TODO?
 See `TODO.md` at the repo root for open items and next steps.
