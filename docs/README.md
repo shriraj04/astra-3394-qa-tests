@@ -30,6 +30,14 @@ Get up and running with popular low-code QA automation tools in under 10 minutes
 - IDE setup recommendations
 - Common debugging tips
 
+### 📊 [Framework Comparison Matrix](./framework-comparison-matrix.md)
+Comprehensive comparison to help you choose the right automation framework:
+- Quick selection guide based on team and project needs
+- Detailed feature comparison matrix
+- Performance and resource usage analysis
+- Enterprise considerations and scalability
+- Future-proofing and technology trends alignment
+
 ## 🎯 How to Use This Documentation
 
 ### For Beginners
