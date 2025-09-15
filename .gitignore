@@ -1,0 +1,64 @@
+# QA Test Artifacts
+test-results/
+screenshots/
+videos/
+reports/
+*.log
+
+# Node modules and dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Robot Framework
+log.html
+report.html
+output.xml
+selenium-screenshot-*.png
+
+# WebDriverIO
+allure-results/
+allure-report/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
